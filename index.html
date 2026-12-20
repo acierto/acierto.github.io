@@ -175,17 +175,6 @@
   .term .c { color: #7B7D9C; } .term .p { color: #FF8A7A; } .term .ok { color: #9A9BFF; } .term .x { color: #5D5F7C; text-decoration: line-through; }
   .cursor { display: inline-block; width: 7px; height: 14px; background: #9A9BFF; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
-  .flash { padding: 16px; perspective: 900px; background: #FFF7F5; }
-  .flash .meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #8A8CA8; margin-bottom: 10px; }
-  .fcard { position: relative; height: 140px; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3,1.4,.4,1); cursor: pointer; }
-  .fcard.flip { transform: rotateY(180deg); }
-  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; background: #fff; box-shadow: 0 6px 14px -6px rgba(30,30,80,.25); }
-  .face.back { transform: rotateY(180deg); background: #FF6B5A; color: #fff; }
-  .face .q { font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 18px; line-height: 1.15; letter-spacing: -0.02em; }
-  .face .s { font-size: 11px; font-weight: 700; opacity: .65; }
-  .rate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-  .rate span { text-align: center; font-size: 11px; font-weight: 800; padding: 7px 0; border-radius: 9px; background: #fff; }
-  .rate span.g { background: #15162B; color: #fff; }
   .lex { padding: 18px; background: #FFFCF2; min-height: 210px; display: flex; flex-direction: column; gap: 10px; }
   .lex .top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #8A5A00; }
   .lex .w { font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 34px; letter-spacing: -0.04em; line-height: 1; }
@@ -195,6 +184,25 @@
   .lex .row span.pin { background: #15162B; color: #fff; }
   .fade { transition: opacity .3s, transform .3s; }
   .fade.out { opacity: 0; transform: translateY(6px); }
+
+  /* Knowback dashboard mock */
+  .sk { background: #E6EAF6; } [data-theme="dark"] .sk { background: #1C2240; }
+  .b-k { background: #E6EAF6; color: #2B3F95; } [data-theme="dark"] .b-k { background: #232B52; color: #AEBBF0; }
+  .kb { display: flex; min-height: 210px; background: #fff; font-size: 11px; }
+  .kb-side { width: 34px; flex: none; background: linear-gradient(180deg, #1E3A78, #14275A); display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 10px 0; }
+  .kb-logo { width: 18px; height: 18px; border-radius: 6px; background: #F3DFA8; margin-bottom: 6px; }
+  .kb-side i { width: 14px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.28); } .kb-side i.on { background: #fff; }
+  .kb-main { flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .kb-hi { font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: #15162B; }
+  .kb-last { display: flex; gap: 10px; align-items: center; padding: 9px; border: 1px solid #E3E6F0; border-radius: 12px; }
+  .kb-cover { width: 28px; height: 38px; flex: none; border-radius: 3px 5px 5px 3px; background: radial-gradient(circle at 50% 38%, #FFD46B 0 22%, transparent 24%), linear-gradient(160deg, #6B3FA0, #2A1B5C); box-shadow: 2px 3px 6px -2px rgba(0,0,0,.35); }
+  .kb-last b, .kb-due b { display: block; font-size: 13px; color: #15162B; } .kb-due b { display: inline; font-size: 18px; }
+  .kb-eyebrow { display: block; font-size: 9.5px; font-weight: 800; color: #7A5A1E; }
+  .kb-res { display: flex; align-items: center; gap: 6px; color: #565873; font-weight: 700; font-size: 10px; margin-top: 3px; }
+  .kb-meter { width: 54px; height: 5px; border-radius: 4px; background: #E3E6F0; overflow: hidden; } .kb-meter i { display: block; width: 57%; height: 100%; background: #2B3F95; }
+  .kb-due { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; color: #565873; font-weight: 600; }
+  .kb-bars { display: flex; gap: 3px; align-items: flex-end; } .kb-bars i { width: 7px; height: 3px; border-radius: 2px; background: #DCE0EE; } .kb-bars i.t { height: 22px; background: #2B3F95; }
+  .kb-btn { align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #2B3F95; color: #fff; font-weight: 700; font-size: 10.5px; }
 
   /* Freeboard + Olifant mocks */
   .fb { padding: 16px; background: #F4FCF9; min-height: 210px; display: flex; flex-direction: column; gap: 8px; }
@@ -395,25 +403,32 @@
         </a>
         <!-- Knowback -->
         <a class="prod tilt reveal" id="knowback" href="https://knowback.nl/">
-          <div class="scene3d sc">
-            <span class="blob z1" style="width:70px;height:70px;right:-10px;top:20px;background:radial-gradient(circle at 32% 28%,#fff 0 6%,#FF9C90 22%,#FF6B5A 60%,#B8301F)"></span>
+          <div class="scene3d sk">
+            <span class="blob z1" style="width:74px;height:74px;right:-10px;top:18px;background:radial-gradient(circle at 32% 28%,#fff 0 6%,#6F84D6 22%,#2B3F95 60%,#14275A)"></span>
             <div class="screen z2">
-              <div class="flash">
-                <div class="meta"><span>Designing Data-Intensive Apps</span><span>3 / 12</span></div>
-                <div class="fcard" id="fcard">
-                  <div class="face"><span class="q">Which quorum property keeps reads fresh?</span><span class="s">ch. 9 · p 331 · auto-flips</span></div>
-                  <div class="face back"><span class="q">w + r &gt; n — every read overlaps an up-to-date write.</span><span class="s">from the passage</span></div>
+              <div class="kb">
+                <div class="kb-side"><span class="kb-logo"></span><i class="on"></i><i></i><i></i><i></i><i></i></div>
+                <div class="kb-main">
+                  <div class="kb-hi">Good afternoon</div>
+                  <div class="kb-last">
+                    <span class="kb-cover"></span>
+                    <div><span class="kb-eyebrow">Your last attempt</span><b>How habits form</b><span class="kb-res"><span class="kb-meter"><i></i></span>57% · 27 of 47</span></div>
+                  </div>
+                  <div class="kb-due">
+                    <div><span class="kb-eyebrow">Coming back to you</span><b>24</b> cards due today</div>
+                    <div class="kb-bars"><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <span class="kb-btn">&#9654; Retake</span>
                 </div>
-                <div class="rate"><span>Again</span><span>Hard</span><span class="g">Good</span></div>
               </div>
             </div>
-            <span class="pop z3" style="left:3%;bottom:8%"><i style="background:#FF6B5A">12</i>day streak</span>
+            <span class="pop z3" style="right:3%;bottom:6%"><i style="background:#2B3F95;width:auto;padding:0 6px">85%</i>last quiz · 4 players</span>
           </div>
           <span class="glare"></span>
           <div class="body z1">
-            <span class="badge b-c">Live</span>
+            <span class="badge b-k">Live</span>
             <h3>Knowback</h3>
-            <p>Turn books and course material into flashcard decks. Every question shows the passage it came from, so you can fix a card before it lands in your library. Short daily sessions, streaks, visible progress.</p>
+            <p>Turn notes, PDFs and book chapters into flashcard decks, or start from a ready-made library. Cards come back when they're due, your last attempt is one click from a retake, and you can run a quiz with friends.</p>
             <span class="go"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>Visit knowback.nl</span>
           </div>
         </a>
@@ -731,9 +746,6 @@
     if ('IntersectionObserver' in window) { var tio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { tio.disconnect(); tick(); } }, { threshold: 0.4 }); tio.observe(term); } else tick();
   }
 
-  /* Knowback card auto-flip */
-  var fc = document.getElementById('fcard');
-  if (!reduce) setInterval(function () { fc.classList.toggle('flip'); }, 2800);
 
   /* Lexgrove words */
   var W = [
@@ -833,7 +845,7 @@ function addItem(mesh, opts) {
 // Nexora: torus
 addItem(new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.15, 32, 64), glossy(0x8f90ff)), { name: 'Nexora', sub: 'AI agent knowledge layer', target: '#nexora', r: 2.9, phase: 0, tilt: 0.5, spin: [0.9, 0.5] });
 // Knowback: rounded flashcard
-addItem(new THREE.Mesh(new RoundedBoxGeometry(0.78, 0.52, 0.12, 6, 0.07), glossy(0xff6b5a)), { name: 'Knowback', sub: 'flashcards from books', target: '#knowback', r: 3.0, phase: Math.PI / 2, tilt: -0.35, spin: [0.4, 1.1] });
+addItem(new THREE.Mesh(new RoundedBoxGeometry(0.78, 0.52, 0.12, 6, 0.07), glossy(0x2b3f95)), { name: 'Knowback', sub: 'flashcards from your material', target: '#knowback', r: 3.0, phase: Math.PI / 2, tilt: -0.35, spin: [0.4, 1.1] });
 // Lexgrove: planet with ring
 {
   const g = new THREE.Group();
