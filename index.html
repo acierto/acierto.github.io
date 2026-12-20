@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bogdan Nechyporenko — Platforms & happy little apps</title>
-<meta name="description" content="Bogdan Nechyporenko — Lead Engineer at bol, Backstage Scaffolder maintainer (CNCF), DZone Core member. Builder of Nexora, Knowback and Lexgrove.">
+<meta name="description" content="Bogdan Nechyporenko — Lead Engineer at bol, Backstage Scaffolder maintainer (CNCF), DZone Core member. Builder of Nexora, Knowback, Lexgrove, Freeboard and Olifant.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -196,6 +196,22 @@
   .fade { transition: opacity .3s, transform .3s; }
   .fade.out { opacity: 0; transform: translateY(6px); }
 
+  /* Freeboard + Olifant mocks */
+  .fb { padding: 16px; background: #F4FCF9; min-height: 210px; display: flex; flex-direction: column; gap: 8px; }
+  .fb .top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #0F7A5A; }
+  .fb .gauge { height: 10px; border-radius: 999px; background: #DDF6EE; overflow: hidden; } .fb .gauge i { display: block; height: 100%; width: 18%; background: #FF6B5A; border-radius: inherit; }
+  .fb .item { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 10px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fb .item b { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #565873; }
+  .fb .toss { margin-top: auto; text-align: center; font-size: 12px; font-weight: 800; padding: 8px 0; border-radius: 10px; background: #15162B; color: #fff; }
+  .ol { background: #fff; min-height: 210px; font-size: 12px; }
+  .ol .q { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; padding: 12px 14px; background: #15162B; color: #E4E4F5; line-height: 1.6; }
+  .ol .q .k { color: #9A9BFF; }
+  .ol table { width: 100%; border-collapse: collapse; } .ol th, .ol td { text-align: left; padding: 6px 12px; border-bottom: 1px solid #ECECF5; }
+  .ol th { font-size: 10.5px; color: #8A8CA8; font-weight: 800; } .ol td { font-weight: 600; }
+  .ol tr.pending td { background: #FFF1CC; }
+  .ol .foot { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; font-size: 11px; font-weight: 800; color: #565873; }
+  .ol .foot span:last-child { background: #5B5BF0; color: #fff; padding: 5px 10px; border-radius: 8px; }
+
   /* BENTO */
   .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .bento > * { border-radius: 30px; background: var(--surface); box-shadow: var(--shadow); padding: 30px; display: flex; flex-direction: column; gap: 14px; min-height: 300px; }
@@ -356,7 +372,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div><span class="num">01 — products</span><h2>Little worlds I've <span class="squig">shipped<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 40 2, 70 20, 110 10 S 180 2, 220 12 S 280 18, 298 8"/></svg></span>.</h2></div>
-        <p>Tools for AI agents and apps that make learning stick. Hover a card — they're a bit three-dimensional.</p>
+        <p>Tools for AI agents and developers, and apps that make learning stick. Hover a card — they're a bit three-dimensional.</p>
       </div>
       <div class="products">
         <!-- Nexora -->
@@ -421,6 +437,56 @@
             <h3>Lexgrove</h3>
             <p>Words from the books you read, learned until you use them. Collect a word, review it for a few minutes a day, then pin it to actually say it this week.</p>
             <span class="go"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>Open lex-grove.com</span>
+          </div>
+        </a>
+        <!-- Freeboard -->
+        <a class="prod tilt reveal" id="freeboard" href="https://acierto.github.io/freeboard/">
+          <div class="scene3d sm">
+            <span class="blob z1" style="width:80px;height:80px;right:-12px;top:26px;background:radial-gradient(circle at 32% 28%,#fff 0 6%,#7FE3C4 22%,#2FC79A 60%,#0F7A5A)"></span>
+            <div class="screen z2">
+              <div class="fb">
+                <div class="top"><span>Riding low</span><span>12.4 GB free</span></div>
+                <div class="gauge"><i></i></div>
+                <div class="item"><span>node_modules</span><b>18.7 GB</b></div>
+                <div class="item"><span>Docker build cache</span><b>14.8 GB</b></div>
+                <div class="item"><span>Xcode DerivedData</span><b>11.3 GB</b></div>
+                <div class="toss">Toss 54.0 GB</div>
+              </div>
+            </div>
+            <span class="pop z3" style="left:3%;top:6%"><i style="background:#2FC79A">&#8593;</i>afloat again</span>
+          </div>
+          <span class="glare"></span>
+          <div class="body z1">
+            <span class="badge b-m">Open source · macOS, Linux, Windows</span>
+            <h3>Freeboard</h3>
+            <p>Keeps your disk above the waterline. Finds the gigabytes hiding in Docker, git worktrees, node_modules, caches and AI models, and only tosses what can come back, showing you the exact command first.</p>
+            <span class="go"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>Get Freeboard</span>
+          </div>
+        </a>
+        <!-- Olifant -->
+        <a class="prod tilt reveal" id="olifant" href="https://acierto.github.io/olifant/">
+          <div class="scene3d sv">
+            <span class="blob z1" style="width:84px;height:84px;left:-14px;bottom:24px;background:radial-gradient(circle at 32% 28%,#fff 0 6%,#8F90FF 22%,#5B5BF0 60%,#2C2CA8)"></span>
+            <div class="screen z2">
+              <div class="ol">
+                <div class="q"><span class="k">select</span> email, full_name<br><span class="k">from</span> sales.customers;</div>
+                <table>
+                  <tr><th>email</th><th>full_name</th></tr>
+                  <tr><td>ann@example.com</td><td>Ann Lee</td></tr>
+                  <tr><td>chen@example.com</td><td>Chen Wei</td></tr>
+                  <tr class="pending"><td>gus@example.com</td><td>Gus Moreau</td></tr>
+                </table>
+                <div class="foot"><span>1 pending change</span><span>Review SQL</span></div>
+              </div>
+            </div>
+            <span class="pop z3" style="right:3%;top:8%"><i style="background:#5B5BF0">PG</i>Postgres 18</span>
+          </div>
+          <span class="glare"></span>
+          <div class="body z1">
+            <span class="badge b-v">Open source · Desktop</span>
+            <h3>Olifant</h3>
+            <p>The Postgres client that never forgets. Browse schemas, run queries, read plans and edit data, with every change shown as SQL before it runs.</p>
+            <span class="go"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>Get Olifant</span>
           </div>
         </a>
       </div>
